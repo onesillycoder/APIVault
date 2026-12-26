@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Vault</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5.5' fill='%23101217'/%3E%3Cg fill='none' stroke='%23f0b94d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5' width='16' height='14' rx='2.2'/%3E%3Ccircle cx='12' cy='12' r='2.8'/%3E%3Cpath d='M12 14.8V17'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="claude:search" content="API Vault is a directory of free APIs with a light/dark theme toggle (starts in light mode), a hero search bar, category filter buttons (Entertainment, Weather, Music, AI, Movies, Finance, Sports, News, Dev Tools) and API cards showing name, description, key requirement and a copy-link button. Looks like a developer tool catalog or dev resource hub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="shell site-row">
+    <a class="logo" href="#home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold)">
+        <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+        <circle cx="12" cy="11" r="3.2"></circle>
+        <path d="M12 14.2V17"></path>
+        <path d="M8 4V2.5M16 4V2.5"></path>
+      </svg>
+      API Vault
+    </a>
+    <div class="header-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2.5v2.5M12 19v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12H5M19 12h2.5M4.2 19.8L6 18M18 6l1.8-1.8"></path></svg>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#submit" class="nav-cta">Submit API</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="shell">
+    <span class="eyebrow">🔒 Hand-picked &amp; free to use</span>
+    <h1>Find Free APIs for <span>Your Next Project</span></h1>
+    <p class="sub">A growing vault of free and freemium APIs for entertainment, weather, music, AI, movies and more — search, filter, and grab the link in one click.</p>
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input id="search" type="text" placeholder="Search APIs by name, category or keyword…" autocomplete="off">
+    </div>
+  </div>
+</section>
+
+<section class="categories" id="categories">
+  <div class="shell">
+    <div class="cat-rail" id="catRail"></div>
+    <div class="results-bar">
+      <span><strong id="count">0</strong> APIs found</span>
+      <span id="activeFilter">Showing: All</span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="shell">
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" style="display:none;">
+      <strong>No APIs match that search</strong>
+      Try a different keyword, or reset the category filter above.
+    </div>
+  </div>
+</main>
+
+<section class="submit-section" id="submit">
+  <div class="shell">
+    <div class="submit-card">
+      <h2>Know a great free API?</h2>
+      <p>Send the name, category and docs link and we'll add it to the vault.</p>
+      <a class="mail" href="mailto:ekenzdirichukwu@gmail.com">ekenzdirichukwu@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="shell foot-row">
+    <div class="foot-left">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"></rect><circle cx="12" cy="11" r="3.2"></circle><path d="M12 14.2V17"></path></svg>
+      <span>© 2026 API Vault — docs links belong to each provider; terms and rate limits are theirs.</span>
+    </div>
+    <div class="foot-links">
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#submit">Submit API</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Link copied</div>
+
+<script src="script.js"></script>
+</body>
+</html>
