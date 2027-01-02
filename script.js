@@ -169,3 +169,6 @@ mainNav.addEventListener('click', e => {
 
 renderCategories();
 render();
+
+// keep the footer copyright year current
+document.getElementById('year').textContent = new Date().getFullYear();
